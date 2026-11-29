@@ -1,0 +1,87 @@
+---
+description: Look and feel de la app (aire, píldoras, tipografía grande y ligera) usando la paleta --mm-*
+globs: "{ionic,landing}/angular/src/**/*.{html,scss,ts}"
+alwaysApply: false
+---
+
+# Look and feel `mm`
+
+Estética editorial y calmada: mucho blanco, titulares grandes de peso ligero, controles en píldora y bloques de color pálido sin sombras. La jerarquía la dan **tamaño, espacio y color**, no negritas ni decoración.
+
+Aplica a **landing** (`landing/angular`) y **Ionic** (`ionic/angular`).
+
+## Paleta (solo tokens de `src/theme/variables.scss`)
+
+| Uso | Token |
+|-----|-------|
+| Fondo de página | `--mm-superficie` |
+| Contenedores suaves (nav, fichas, inputs rellenos) | `--mm-superficie-alt` |
+| Bloques de dato / destacados (dos tonos alternos) | `--mm-tinte-1`, `--mm-tinte-2` |
+| CTA principal (píldora rellena) | `--mm-primary` + `--mm-primary-contrast` |
+| Titulares y texto fuerte | `--mm-texto` |
+| Cuerpo, placeholders, etiquetas | `--mm-medium` |
+| Contornos y divisores (1px) | `--mm-borde` |
+| Acento escaso (éxito, insignia, 1 acción destacada por vista) | `--mm-secondary` |
+
+Nunca hex sueltos en componentes. El verde azulado no se usa como fondo de bloques grandes.
+
+## Tokens en `variables.scss`
+
+Definirlos en `:root` **y** su equivalente en `html.modo-oscuro`:
+
+```scss
+--mm-fuente: 'Geist Variable', system-ui, sans-serif; // @fontsource-variable/geist
+--mm-radio-control: 999px;   // botones, nav, buscador, chips
+--mm-radio-tarjeta: 1.5rem;  // imágenes y tarjetas grandes
+--mm-radio-interno: 1rem;    // elementos dentro de una tarjeta
+--mm-tinte-1: #e8eef4;       // = --p-primary-50
+--mm-tinte-2: #c5d4e3;       // = --p-primary-100 (oscuro: tonos de --mm-superficie-alt)
+```
+
+Solo en Ionic: `--ion-font-family: var(--mm-fuente)`.
+
+## Tipografía
+
+- Una sola familia: Geist. Jerarquía por tamaño, no por peso.
+- Titulares: `font-weight: 400–500`, `line-height: 1.05`, `letter-spacing: -0.02em`, tamaño fluido con `clamp()` (p. ej. `clamp(2.25rem, 6vw, 3.5rem)` en hero).
+- Cuerpo: 15–16px, `--mm-medium`, `line-height: 1.5`, `max-width: 65ch`.
+- Cifras: número grande (peso 400) con etiqueta corta debajo, más pequeña y en `--mm-texto`.
+- Sentence case siempre.
+
+## Forma y componentes patrón
+
+- **Radios por jerarquía**: control → `--mm-radio-control`; tarjeta/imagen → `--mm-radio-tarjeta`; interior → `--mm-radio-interno`. No un único radio para todo.
+- **Cabecera (landing)**: fondo blanco, marca a la izquierda, nav agrupada en una píldora `--mm-superficie-alt`, CTA en píldora `--mm-primary` a la derecha. En móvil, nav al menú.
+- **Ionic**: nada de `ion-toolbar color="primary"`; toolbar sin color sólido.
+- **Botón secundario / buscador**: píldora con borde 1px `--mm-borde`, fondo transparente.
+- **Bloque de dato**: fondo `--mm-tinte-1` / `--mm-tinte-2`, contenido centrado, sin borde ni sombra.
+- **Ficha**: fondo `--mm-superficie-alt`, datos en fila, un divisor `--mm-borde` antes del precio/acción.
+- **Imágenes**: fotos reales con `--mm-radio-tarjeta` y `object-fit: cover`; sin marcos ni filtros.
+- Separar por espacio generoso (`gap` 1–1.5rem móvil, 2–3rem desktop), no por sombras.
+
+## Movimiento
+
+Solo como respuesta a una acción (abrir, confirmar). Transiciones cortas (150–200ms) y siempre respetar `prefers-reduced-motion`.
+
+## ❌ Evitar
+
+- Negritas en titulares o una palabra resaltada con otro color/itálica.
+- Etiquetas en MAYÚSCULAS, eyebrows sobre cada título, `→` en botones.
+- `box-shadow` decorativas, degradados, bordes gruesos.
+- Toolbars de color sólido, botones cuadrados, hex fuera de `variables.scss`.
+
+## ✅ Ejemplo
+
+```scss
+.dato {
+  background: var(--mm-tinte-1);
+  border-radius: var(--mm-radio-tarjeta);
+  padding: 2rem 1.5rem;
+  text-align: center;
+
+  &__cifra { font-size: clamp(2rem, 5vw, 2.5rem); font-weight: 400; letter-spacing: -0.02em; }
+  &__etiqueta { color: var(--mm-texto); }
+}
+
+.cta { --border-radius: var(--mm-radio-control); --box-shadow: none; }
+```

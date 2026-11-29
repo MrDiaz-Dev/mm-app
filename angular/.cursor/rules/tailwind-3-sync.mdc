@@ -1,0 +1,72 @@
+---
+description: Tailwind CSS 3 en la landing; paleta y breakpoints sincronizados con --mm-* y PrimeNG
+globs: landing/angular/src/**/*.{html,scss,ts,css}
+alwaysApply: false
+---
+
+# Tailwind 3 + sincronización de tema
+
+La landing (`landing/angular`) usa **Tailwind CSS 3** (`tailwind.config.js`, `src/tailwind.css`) para layout y utilidades en plantillas (flex, gap, padding, alineación, responsive).
+
+`preflight` está **desactivado**. No lo reactives.
+
+## Fuente de verdad (no duplicar hex)
+
+| Capa | Archivo / sitio | Rol |
+|------|-----------------|-----|
+| Tokens de marca | `src/theme/variables.scss` (`--mm-*`) | Única fuente de hex / tipografía / radio |
+| PrimeNG | `--p-primary-*` + `darkModeSelector: '.modo-oscuro'` en `app.config.ts` | Widgets PrimeNG |
+| Tailwind | `tailwind.config.js` → solo `var(--mm-*)` / `var(--p-*)` | Utilidades en HTML |
+
+Al cambiar un color o radio: editar **`variables.scss`**. Tailwind y PrimeNG deben seguir resolviendo por CSS variables (modo claro/oscuro vía `html.modo-oscuro`).
+
+## Utilidades de color / forma
+
+Preferir clases del tema, no hex ni valores sueltos:
+
+- Fondo / texto: `bg-mm-superficie`, `bg-mm-superficie-alt`, `text-mm-texto`, `text-mm-medium`, `border-mm-borde`
+- Acento: `text-mm-primary`, `bg-mm-primary`, `text-mm-primary-contrast`
+- Tintes: `bg-mm-tinte-1`, `bg-mm-tinte-2`
+- Radio: `rounded-control`, `rounded-tarjeta`, `rounded-interno`
+- Tipografía: `font-sans` → `--mm-fuente`
+
+## Breakpoints (mobile-first, sincronizados)
+
+Definidos en `tailwind.config.js` y alineados con `.cursor/rules/responsive-mobile-first.mdc`:
+
+| Prefijo | `min-width` | Uso |
+|---------|-------------|-----|
+| (base) | — | Móvil |
+| `sm:` | 576px | Pequeño |
+| `md:` | 768px | Tablet |
+| `lg:` | 1024px | Desktop |
+| `xl:` | 1200px | Ancho |
+
+En SCSS, los `@media (min-width: …)` deben usar **los mismos px**.
+
+## Cuándo Tailwind vs SCSS vs PrimeNG
+
+- **Tailwind**: layout puntual en HTML (`flex`, `justify-end`, `gap-2`, `md:grid-cols-2`, …).
+- **SCSS** (componente o `theme/`): look & feel de marca, estados de controles, clases semánticas.
+- **PrimeNG**: inputs complejos (Select, InputNumber, Carousel, Drawer); no reestilar su piel con hex — respetar tokens/`--p-*`.
+
+## Dark mode
+
+Variantes `dark:` de Tailwind = selector `.modo-oscuro` (misma clase que PrimeNG). No uses `.dark` de Tailwind por defecto.
+
+## ❌ Evitar
+
+- Clases inventadas o mal nombradas (`flex-end` no existe; usar `justify-end` / `items-end`).
+- Hex o `rgb()` en `tailwind.config.js` o en clases arbitrarias (`bg-[#…]`) si ya hay token `--mm-*`.
+- Cambiar breakpoints solo en un sitio (Tailwind **o** SCSS).
+- Activar `preflight`.
+
+## ✅ Ejemplo
+
+```html
+<div class="flex flex-row justify-end gap-2 md:gap-3">
+  <a routerLink="/contactanos" class="rounded-control bg-mm-primary text-mm-primary-contrast px-5 py-3">
+    Contáctanos
+  </a>
+</div>
+```

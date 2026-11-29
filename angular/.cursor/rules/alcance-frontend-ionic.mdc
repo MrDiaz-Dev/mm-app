@@ -1,0 +1,32 @@
+---
+description: Dos frontends — landing web (Angular) y app móvil (Ionic)
+alwaysApply: true
+---
+
+# Alcance del frontend
+
+Hay **dos frontends** en el monorepo. Elegir la carpeta según el pedido.
+
+## Dónde trabajar
+
+| Frontend | Ruta | Rol |
+|----------|------|-----|
+| Landing pública | `landing/angular/` | Web Angular + PrimeNG + Tailwind (sin Ionic, sin Capacitor) |
+| App móvil | `ionic/angular/` | Ionic/Angular + Capacitor (Android/iOS) |
+
+- Pedidos de **landing**, **web**, **marketing** o páginas Inicio/Servicios/Contacto de la marca → **`landing/angular/`**
+- Pedidos de **app móvil**, **Capacitor**, **Ionic** o pantallas nativas → **`ionic/angular/`**
+- No tocar el otro frontend salvo que el usuario lo pida explícitamente.
+
+## Ejemplos
+
+| Pedido | Ubicación esperada |
+|--------|--------------------|
+| Cambiar layout de Inicio (web) | `landing/angular/src/app/inicio/` |
+| Ajustar tokens de tema de la landing | `landing/angular/src/theme/` |
+| Pantalla de bienvenida / app móvil | `ionic/angular/src/app/` |
+| Persistencia nativa / Capacitor | `ionic/angular/` |
+
+## Excepción
+
+Solo salir de estos paths si el usuario indica otro (p. ej. Docker, Makefile, API).
