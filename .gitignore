@@ -1,0 +1,21 @@
+# Entorno local / secretos
+.env
+.env.*
+!.env.example
+
+# Dependencias y builds Angular/Ionic
+angular/node_modules/
+angular/www/
+angular/dist/
+angular/.angular/
+angular/.ionic/
+angular/platforms/
+angular/plugins/
+angular/coverage/
+angular/out-tsc/
+
+# IDE / SO
+.DS_Store
+Thumbs.db
+.idea/
+*.log

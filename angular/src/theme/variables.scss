@@ -1,0 +1,254 @@
+// For information on how to create your own theme, please refer to:
+// https://ionicframework.com/docs/theming/
+
+//#region Tokens de marca (--mm-*) — única fuente de hex
+:root {
+  --mm-primary: #1e4a72;
+  --mm-primary-rgb: 30, 74, 114;
+  --mm-primary-contrast: #ffffff;
+  --mm-primary-contrast-rgb: 255, 255, 255;
+  --mm-primary-shade: #1a4164;
+  --mm-primary-tint: #355c80;
+
+  --mm-secondary: #3d8b7a;
+  --mm-secondary-rgb: 61, 139, 122;
+  --mm-secondary-contrast: #ffffff;
+  --mm-secondary-contrast-rgb: 255, 255, 255;
+  --mm-secondary-shade: #367a6b;
+  --mm-secondary-tint: #509787;
+
+  --mm-tertiary: #5b6e82;
+  --mm-tertiary-rgb: 91, 110, 130;
+  --mm-tertiary-contrast: #ffffff;
+  --mm-tertiary-contrast-rgb: 255, 255, 255;
+  --mm-tertiary-shade: #506172;
+  --mm-tertiary-tint: #6b7d8f;
+
+  --mm-success: #2dd36f;
+  --mm-success-rgb: 45, 211, 111;
+  --mm-success-contrast: #000000;
+  --mm-success-contrast-rgb: 0, 0, 0;
+  --mm-success-shade: #28ba62;
+  --mm-success-tint: #42d77d;
+
+  --mm-warning: #ffc409;
+  --mm-warning-rgb: 255, 196, 9;
+  --mm-warning-contrast: #000000;
+  --mm-warning-contrast-rgb: 0, 0, 0;
+  --mm-warning-shade: #e0ac08;
+  --mm-warning-tint: #ffca22;
+
+  --mm-danger: #eb445a;
+  --mm-danger-rgb: 235, 68, 90;
+  --mm-danger-contrast: #ffffff;
+  --mm-danger-contrast-rgb: 255, 255, 255;
+  --mm-danger-shade: #cf3c4f;
+  --mm-danger-tint: #ed576b;
+
+  --mm-dark: #1e2a36;
+  --mm-dark-rgb: 30, 42, 54;
+  --mm-dark-contrast: #ffffff;
+  --mm-dark-contrast-rgb: 255, 255, 255;
+  --mm-dark-shade: #1a252f;
+  --mm-dark-tint: #353f4a;
+
+  --mm-medium: #6b7c8c;
+  --mm-medium-rgb: 107, 124, 140;
+  --mm-medium-contrast: #ffffff;
+  --mm-medium-contrast-rgb: 255, 255, 255;
+  --mm-medium-shade: #5e6d7b;
+  --mm-medium-tint: #7a8998;
+
+  --mm-light: #f4f7fa;
+  --mm-light-rgb: 244, 247, 250;
+  --mm-light-contrast: #000000;
+  --mm-light-contrast-rgb: 0, 0, 0;
+  --mm-light-shade: #d7d9dc;
+  --mm-light-tint: #f5f8fb;
+
+  --mm-superficie: #ffffff;
+  --mm-superficie-alt: #f4f7fa;
+  --mm-texto: #1e2a36;
+  --mm-borde: #d9e2ec;
+
+  --mm-fuente: 'Geist Variable', system-ui, sans-serif;
+  --mm-radio-control: 999px;
+  --mm-radio-tarjeta: 1.5rem;
+  --mm-radio-interno: 1rem;
+  --mm-tinte-1: #e8eef4;
+  --mm-tinte-2: #c5d4e3;
+}
+//#endregion
+
+//#region Mapeo Ionic ← tokens mm
+:root {
+  --ion-font-family: var(--mm-fuente);
+  --ion-color-primary: var(--mm-primary);
+  --ion-color-primary-rgb: var(--mm-primary-rgb);
+  --ion-color-primary-contrast: var(--mm-primary-contrast);
+  --ion-color-primary-contrast-rgb: var(--mm-primary-contrast-rgb);
+  --ion-color-primary-shade: var(--mm-primary-shade);
+  --ion-color-primary-tint: var(--mm-primary-tint);
+
+  --ion-color-secondary: var(--mm-secondary);
+  --ion-color-secondary-rgb: var(--mm-secondary-rgb);
+  --ion-color-secondary-contrast: var(--mm-secondary-contrast);
+  --ion-color-secondary-contrast-rgb: var(--mm-secondary-contrast-rgb);
+  --ion-color-secondary-shade: var(--mm-secondary-shade);
+  --ion-color-secondary-tint: var(--mm-secondary-tint);
+
+  --ion-color-tertiary: var(--mm-tertiary);
+  --ion-color-tertiary-rgb: var(--mm-tertiary-rgb);
+  --ion-color-tertiary-contrast: var(--mm-tertiary-contrast);
+  --ion-color-tertiary-contrast-rgb: var(--mm-tertiary-contrast-rgb);
+  --ion-color-tertiary-shade: var(--mm-tertiary-shade);
+  --ion-color-tertiary-tint: var(--mm-tertiary-tint);
+
+  --ion-color-success: var(--mm-success);
+  --ion-color-success-rgb: var(--mm-success-rgb);
+  --ion-color-success-contrast: var(--mm-success-contrast);
+  --ion-color-success-contrast-rgb: var(--mm-success-contrast-rgb);
+  --ion-color-success-shade: var(--mm-success-shade);
+  --ion-color-success-tint: var(--mm-success-tint);
+
+  --ion-color-warning: var(--mm-warning);
+  --ion-color-warning-rgb: var(--mm-warning-rgb);
+  --ion-color-warning-contrast: var(--mm-warning-contrast);
+  --ion-color-warning-contrast-rgb: var(--mm-warning-contrast-rgb);
+  --ion-color-warning-shade: var(--mm-warning-shade);
+  --ion-color-warning-tint: var(--mm-warning-tint);
+
+  --ion-color-danger: var(--mm-danger);
+  --ion-color-danger-rgb: var(--mm-danger-rgb);
+  --ion-color-danger-contrast: var(--mm-danger-contrast);
+  --ion-color-danger-contrast-rgb: var(--mm-danger-contrast-rgb);
+  --ion-color-danger-shade: var(--mm-danger-shade);
+  --ion-color-danger-tint: var(--mm-danger-tint);
+
+  --ion-color-dark: var(--mm-dark);
+  --ion-color-dark-rgb: var(--mm-dark-rgb);
+  --ion-color-dark-contrast: var(--mm-dark-contrast);
+  --ion-color-dark-contrast-rgb: var(--mm-dark-contrast-rgb);
+  --ion-color-dark-shade: var(--mm-dark-shade);
+  --ion-color-dark-tint: var(--mm-dark-tint);
+
+  --ion-color-medium: var(--mm-medium);
+  --ion-color-medium-rgb: var(--mm-medium-rgb);
+  --ion-color-medium-contrast: var(--mm-medium-contrast);
+  --ion-color-medium-contrast-rgb: var(--mm-medium-contrast-rgb);
+  --ion-color-medium-shade: var(--mm-medium-shade);
+  --ion-color-medium-tint: var(--mm-medium-tint);
+
+  --ion-color-light: var(--mm-light);
+  --ion-color-light-rgb: var(--mm-light-rgb);
+  --ion-color-light-contrast: var(--mm-light-contrast);
+  --ion-color-light-contrast-rgb: var(--mm-light-contrast-rgb);
+  --ion-color-light-shade: var(--mm-light-shade);
+  --ion-color-light-tint: var(--mm-light-tint);
+
+  --ion-background-color: var(--mm-superficie);
+  --ion-text-color: var(--mm-texto);
+}
+//#endregion
+
+//#region Puente PrimeNG ← tokens mm
+:root {
+  --p-primary-color: var(--mm-primary);
+  --p-primary-contrast-color: var(--mm-primary-contrast);
+  --p-primary-50: #e8eef4;
+  --p-primary-100: #c5d4e3;
+  --p-primary-200: #9bb5cd;
+  --p-primary-300: #7096b7;
+  --p-primary-400: #4a7a9e;
+  --p-primary-500: var(--mm-primary);
+  --p-primary-600: var(--mm-primary-shade);
+  --p-primary-700: #153552;
+  --p-primary-800: #102a41;
+  --p-primary-900: #0b1e30;
+  --p-primary-950: #071420;
+}
+//#endregion
+
+//#region Tokens modo oscuro (marca mm)
+html.modo-oscuro {
+  --mm-primary: #5b8fc4;
+  --mm-primary-rgb: 91, 143, 196;
+  --mm-primary-contrast: #0b1e30;
+  --mm-primary-contrast-rgb: 11, 30, 48;
+  --mm-primary-shade: #507eac;
+  --mm-primary-tint: #6b9aca;
+
+  --mm-secondary: #4fad9a;
+  --mm-secondary-rgb: 79, 173, 154;
+  --mm-secondary-contrast: #0b1e30;
+  --mm-secondary-contrast-rgb: 11, 30, 48;
+  --mm-secondary-shade: #459887;
+  --mm-secondary-tint: #61b5a4;
+
+  --mm-superficie: #121a22;
+  --mm-superficie-alt: #1a2430;
+  --mm-texto: #e8eef4;
+  --mm-borde: #2a3848;
+
+  --mm-light: #1a2430;
+  --mm-light-rgb: 26, 36, 48;
+  --mm-light-contrast: #e8eef4;
+  --mm-light-contrast-rgb: 232, 238, 244;
+  --mm-light-shade: #17202a;
+  --mm-light-tint: #313a45;
+
+  --mm-dark: #e8eef4;
+  --mm-dark-rgb: 232, 238, 244;
+  --mm-dark-contrast: #121a22;
+  --mm-dark-contrast-rgb: 18, 26, 34;
+
+  --mm-medium: #9aabba;
+  --mm-medium-rgb: 154, 171, 186;
+  --mm-medium-shade: #8796a4;
+  --mm-medium-tint: #a4b3c1;
+
+  --mm-tinte-1: #1a2430;
+  --mm-tinte-2: #243040;
+
+  /* Reafirmar mapeos Ionic (ganan a dark.class.css de Ionic) */
+  --ion-color-primary: var(--mm-primary);
+  --ion-color-primary-rgb: var(--mm-primary-rgb);
+  --ion-color-primary-contrast: var(--mm-primary-contrast);
+  --ion-color-primary-contrast-rgb: var(--mm-primary-contrast-rgb);
+  --ion-color-primary-shade: var(--mm-primary-shade);
+  --ion-color-primary-tint: var(--mm-primary-tint);
+
+  --ion-color-secondary: var(--mm-secondary);
+  --ion-color-secondary-rgb: var(--mm-secondary-rgb);
+  --ion-color-secondary-contrast: var(--mm-secondary-contrast);
+  --ion-color-secondary-contrast-rgb: var(--mm-secondary-contrast-rgb);
+  --ion-color-secondary-shade: var(--mm-secondary-shade);
+  --ion-color-secondary-tint: var(--mm-secondary-tint);
+
+  --ion-color-light: var(--mm-light);
+  --ion-color-light-rgb: var(--mm-light-rgb);
+  --ion-color-light-contrast: var(--mm-light-contrast);
+  --ion-color-light-contrast-rgb: var(--mm-light-contrast-rgb);
+  --ion-color-light-shade: var(--mm-light-shade);
+  --ion-color-light-tint: var(--mm-light-tint);
+
+  --ion-color-dark: var(--mm-dark);
+  --ion-color-dark-rgb: var(--mm-dark-rgb);
+  --ion-color-dark-contrast: var(--mm-dark-contrast);
+  --ion-color-dark-contrast-rgb: var(--mm-dark-contrast-rgb);
+
+  --ion-color-medium: var(--mm-medium);
+  --ion-color-medium-rgb: var(--mm-medium-rgb);
+  --ion-color-medium-shade: var(--mm-medium-shade);
+  --ion-color-medium-tint: var(--mm-medium-tint);
+
+  --ion-background-color: var(--mm-superficie);
+  --ion-text-color: var(--mm-texto);
+
+  --p-primary-color: var(--mm-primary);
+  --p-primary-contrast-color: var(--mm-primary-contrast);
+  --p-primary-500: var(--mm-primary);
+  --p-primary-600: var(--mm-primary-shade);
+  --p-primary-700: var(--mm-primary-shade);
+}
+//#endregion
